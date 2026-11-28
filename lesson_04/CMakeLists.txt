@@ -26,6 +26,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 project(lesson_04)
 
+set(SV_SOURCE_DIR ${PROJECT_SOURCE_DIR}/sv)
+set(UVM_SOURCE_DIR ${PROJECT_SOURCE_DIR}/../uvm/src)
+
 find_package(verilator REQUIRED HINTS $ENV{VERILATOR_ROOT} ${VERILATOR_ROOT})
 
 add_executable(lesson_04)
@@ -34,19 +37,39 @@ verilate(lesson_04
     COVERAGE
     TRACE_VCD
     INCLUDE_DIRS
-        ${PROJECT_SOURCE_DIR}/sv/
+        ${SV_SOURCE_DIR}
+        ${UVM_SOURCE_DIR}
     VERILATOR_ARGS
         -Wall
+        -Wno-fatal
         --x-assign unique
         --x-initial unique
         --main
-        # TODO: investigate --timing parameter
+        --timing
+        --timescale 1ns/1ps
+        --vpi
     SOURCES
-        ${PROJECT_SOURCE_DIR}/sv/add_tb.sv
+        ${UVM_SOURCE_DIR}/uvm.sv
+        ${UVM_SOURCE_DIR}/uvm_pkg.sv
+        ${SV_SOURCE_DIR}/add_if.sv
+        ${SV_SOURCE_DIR}/add_item_pkg.sv
+        ${SV_SOURCE_DIR}/add_pkg.sv
+        ${SV_SOURCE_DIR}/add.sv
+        ${SV_SOURCE_DIR}/add_dut.sv
+        ${SV_SOURCE_DIR}/add_tb.sv
+    TOP_MODULE
+        add_tb
+    PREFIX
+        Vadd_tb
 )
 
 target_compile_definitions(lesson_04 PRIVATE
     VL_TIME_CONTEXT
+    VERILATOR
+)
+
+target_sources(lesson_04 PRIVATE
+    ${UVM_SOURCE_DIR}/dpi/uvm_dpi.cc
 )
 
 

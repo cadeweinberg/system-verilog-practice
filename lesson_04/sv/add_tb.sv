@@ -20,11 +20,16 @@
  *
  */
 
-module add_tb (); 
+module add_tb ();
+    import uvm_pkg::*;
+    import add_pkg::*;
+
     add_if aif ();
+    add_dut dut(aif);
     
-    // create an interface
-    // create a dut
-    // 
+    initial begin
+        uvm_config_db#(virtual add_if)::set(null, "uvm_test_top", "vaif", aif);
+        run_test("add_test");
+    end
 endmodule
 

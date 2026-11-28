@@ -21,7 +21,20 @@
  *
  */
 
-class add_item
+`include "uvm_macros.svh"
 
+package add_item_pkg;
+    import uvm_pkg::*;
 
+    class add_item extends uvm_sequence_item;
+        `uvm_object_utils(add_item)
 
+        bit a;
+        bit b;
+        bit cin;
+
+        function new(string name = "add_item");
+            super.new(name);
+        endfunction
+    endclass
+endpackage

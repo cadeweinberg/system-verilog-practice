@@ -20,8 +20,14 @@
  *
  */
 
-module add_dut(add_if aif);
-    
+module add_dut(add_if.DUT aif);
+    add dut (
+        .a   (aif.a),
+        .b   (aif.b),
+        .cin (aif.cin),
+        .c   (aif.c),
+        .cout(aif.cout)
+    );
 endmodule
 
 
